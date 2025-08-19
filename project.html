@@ -1,0 +1,1287 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Video Editor Portfolio</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #0f0f23 0%, #1a1a3e 50%, #2d1b69 100%);
+            color: white;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(15, 15, 35, 0.95);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            padding: 15px 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .nav-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: bold;
+            background: linear-gradient(45deg, #ff6b6b, #4ecdc4, #45b7d1);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 30px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s ease;
+            cursor: pointer;
+        }
+
+        .nav-links a:hover {
+            color: #4ecdc4;
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(78, 205, 196, 0.1) 0%, transparent 70%);
+            animation: pulse 4s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); opacity: 0.5; }
+            50% { transform: scale(1.1); opacity: 0.8; }
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+        }
+
+        .hero h1 {
+            font-size: 4rem;
+            margin-bottom: 20px;
+            background: linear-gradient(45deg, #ff6b6b, #4ecdc4, #45b7d1);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: fadeInUp 1s ease-out;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            margin-bottom: 40px;
+            opacity: 0.9;
+            animation: fadeInUp 1s ease-out 0.3s both;
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            animation: fadeInUp 1s ease-out 0.6s both;
+        }
+
+        .btn {
+            padding: 15px 30px;
+            border: none;
+            border-radius: 50px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .btn-primary {
+            background: linear-gradient(45deg, #ff6b6b, #4ecdc4);
+            color: white;
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: white;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Sections */
+        .section {
+            padding: 100px 0;
+            display: none;
+        }
+
+        .section.active {
+            display: block;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 60px;
+            color: #4ecdc4;
+        }
+
+        /* Portfolio Grid */
+        .portfolio-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+
+        .video-card {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 20px;
+            padding: 20px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .video-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+        }
+
+        .video-placeholder {
+            width: 100%;
+            height: 250px;
+            background: linear-gradient(45deg, #2d1b69, #4ecdc4);
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 15px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .video-placeholder::before {
+            content: '▶';
+            font-size: 3rem;
+            color: rgba(255, 255, 255, 0.8);
+        }
+
+        .video-title {
+            font-size: 1.2rem;
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+
+        .video-description {
+            color: rgba(255, 255, 255, 0.7);
+            line-height: 1.6;
+        }
+
+        /* Upload Section */
+        .upload-area {
+            border: 3px dashed rgba(78, 205, 196, 0.5);
+            border-radius: 20px;
+            padding: 60px 40px;
+            text-align: center;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            margin-bottom: 40px;
+        }
+
+        .upload-area:hover {
+            border-color: #4ecdc4;
+            background: rgba(78, 205, 196, 0.1);
+        }
+
+        .upload-area.dragover {
+            border-color: #ff6b6b;
+            background: rgba(255, 107, 107, 0.1);
+        }
+
+        .upload-icon {
+            font-size: 3rem;
+            margin-bottom: 20px;
+            opacity: 0.7;
+        }
+
+        .upload-text {
+            font-size: 1.1rem;
+            margin-bottom: 10px;
+        }
+
+        .upload-subtext {
+            color: rgba(255, 255, 255, 0.6);
+        }
+
+        #fileInput {
+            display: none;
+        }
+
+        /* Form Styles */
+        .form-group {
+            margin-bottom: 25px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #4ecdc4;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 15px;
+            border: 2px solid rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            background: rgba(255, 255, 255, 0.05);
+            color: white;
+            font-size: 16px;
+            transition: border-color 0.3s ease;
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: #4ecdc4;
+        }
+
+        .form-control::placeholder {
+            color: rgba(255, 255, 255, 0.5);
+        }
+
+        textarea.form-control {
+            min-height: 120px;
+            resize: vertical;
+        }
+
+        /* About Section */
+        .about-content {
+            display: grid;
+            grid-template-columns: 1fr 2fr;
+            gap: 60px;
+            align-items: center;
+        }
+
+        .about-image {
+            width: 100%;
+            height: 400px;
+            background: linear-gradient(45deg, #ff6b6b, #4ecdc4);
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4rem;
+            color: rgba(255, 255, 255, 0.8);
+        }
+
+        .about-text {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            color: rgba(255, 255, 255, 0.9);
+        }
+
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-top: 40px;
+        }
+
+        .skill-item {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 20px;
+            border-radius: 15px;
+            text-align: center;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        /* Contact Section */
+        .contact-form {
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* Success/Error Messages */
+        .message {
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        .message.success {
+            background: rgba(76, 175, 80, 0.2);
+            border: 1px solid #4caf50;
+        }
+
+        .message.error {
+            background: rgba(244, 67, 54, 0.2);
+            border: 1px solid #f44336;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .nav-links {
+                gap: 15px;
+            }
+
+            .cta-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .about-content {
+                grid-template-columns: 1fr;
+                gap: 30px;
+            }
+
+            .portfolio-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Loading Animation */
+        .loading {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border: 3px solid rgba(255, 255, 255, 0.3);
+            border-radius: 50%;
+            border-top-color: #4ecdc4;
+            animation: spin 1s ease-in-out infinite;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        /* Admin Panel */
+        .admin-panel {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 20px;
+            padding: 30px;
+            margin-bottom: 40px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        /* Video Modal */
+        .video-modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.9);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 2000;
+        }
+
+        .video-modal.active {
+            display: flex;
+        }
+
+        .modal-content {
+            background: rgba(15, 15, 35, 0.95);
+            border-radius: 20px;
+            padding: 30px;
+            max-width: 90%;
+            max-height: 90%;
+            position: relative;
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .close-modal {
+            position: absolute;
+            top: 15px;
+            right: 20px;
+            background: none;
+            border: none;
+            color: white;
+            font-size: 2rem;
+            cursor: pointer;
+            opacity: 0.7;
+            transition: opacity 0.3s ease;
+        }
+
+        .close-modal:hover {
+            opacity: 1;
+        }
+
+        .modal-video {
+            width: 100%;
+            max-width: 800px;
+            border-radius: 15px;
+        }
+
+        /* Statistics Panel */
+        .stats-panel {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-bottom: 40px;
+        }
+
+        .stat-card {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 15px;
+            padding: 25px;
+            text-align: center;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: transform 0.3s ease;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: bold;
+            color: #4ecdc4;
+            margin-bottom: 10px;
+        }
+
+        .stat-label {
+            color: rgba(255, 255, 255, 0.8);
+            font-weight: 500;
+        }
+
+        /* Client Reviews */
+        .reviews-section {
+            margin-top: 60px;
+        }
+
+        .review-card {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 15px;
+            padding: 30px;
+            margin-bottom: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            position: relative;
+        }
+
+        .review-stars {
+            color: #ffd700;
+            font-size: 1.2rem;
+            margin-bottom: 15px;
+        }
+
+        .review-text {
+            font-style: italic;
+            line-height: 1.6;
+            margin-bottom: 15px;
+        }
+
+        .review-author {
+            color: #4ecdc4;
+            font-weight: 600;
+        }
+
+        /* Services Section */
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .service-card {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 20px;
+            padding: 30px;
+            text-align: center;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: all 0.3s ease;
+        }
+
+        .service-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+            border-color: #4ecdc4;
+        }
+
+        .service-icon {
+            font-size: 3rem;
+            margin-bottom: 20px;
+        }
+
+        .service-title {
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+            color: #4ecdc4;
+        }
+
+        .service-description {
+            color: rgba(255, 255, 255, 0.8);
+            line-height: 1.6;
+        }
+
+        .service-price {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #ff6b6b;
+            margin-top: 20px;
+        }
+
+        /* Progress Bar */
+        .progress-container {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            overflow: hidden;
+            margin: 10px 0;
+        }
+
+        .progress-bar {
+            height: 8px;
+            background: linear-gradient(45deg, #ff6b6b, #4ecdc4);
+            border-radius: 10px;
+            transition: width 2s ease-in-out;
+        }
+
+        /* Testimonials Slider */
+        .testimonials-container {
+            position: relative;
+            overflow: hidden;
+            margin: 40px 0;
+        }
+
+        .testimonial-slide {
+            display: none;
+            animation: slideIn 0.5s ease-in-out;
+        }
+
+        .testimonial-slide.active {
+            display: block;
+        }
+
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateX(30px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+
+        .testimonial-nav {
+            text-align: center;
+            margin-top: 20px;
+        }
+
+        .testimonial-dot {
+            display: inline-block;
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.3);
+            margin: 0 5px;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+
+        .testimonial-dot.active {
+            background: #4ecdc4;
+        }
+
+        .uploaded-videos {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .uploaded-video-item {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 15px;
+            border-radius: 15px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .delete-btn {
+            background: #ff6b6b;
+            color: white;
+            border: none;
+            padding: 8px 15px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 12px;
+            margin-top: 10px;
+        }
+
+        .delete-btn:hover {
+            background: #ff5252;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav>
+        <div class="nav-content">
+            <div class="logo">VideoMaster</div>
+            <ul class="nav-links">
+                <li><a onclick="showSection('home')">Home</a></li>
+                <li><a onclick="showSection('portfolio')">Portfolio</a></li>
+                <li><a onclick="showSection('services')">Services</a></li>
+                <li><a onclick="showSection('about')">About</a></li>
+                <li><a onclick="showSection('upload')">Upload Work</a></li>
+                <li><a onclick="showSection('contact')">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="hero-content">
+            <h1>Professional Video Editor</h1>
+            <p>Bringing your vision to life through cinematic storytelling and cutting-edge editing techniques</p>
+            <div class="cta-buttons">
+                <button class="btn btn-primary" onclick="showSection('portfolio')">View My Work</button>
+                <button class="btn btn-secondary" onclick="showSection('contact')">Get In Touch</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Video Modal -->
+    <div id="videoModal" class="video-modal">
+        <div class="modal-content">
+            <button class="close-modal" onclick="closeVideoModal()">&times;</button>
+            <h3 id="modalTitle" style="color: #4ecdc4; margin-bottom: 20px;"></h3>
+            <div id="modalVideoContainer">
+                <!-- Video placeholder for demo -->
+                <div style="width: 100%; height: 400px; background: linear-gradient(45deg, #2d1b69, #4ecdc4); border-radius: 15px; display: flex; align-items: center; justify-content: center; color: white; font-size: 2rem;">
+                    ▶ Video Preview
+                </div>
+            </div>
+            <p id="modalDescription" style="margin-top: 20px; color: rgba(255, 255, 255, 0.8); line-height: 1.6;"></p>
+        </div>
+    </div>
+
+    <!-- Portfolio Section -->
+    <section id="portfolio" class="section">
+        <div class="container">
+            <h2 class="section-title">My Portfolio</h2>
+            
+            <!-- Statistics Panel -->
+            <div class="stats-panel">
+                <div class="stat-card">
+                    <div class="stat-number" id="projectCount">50+</div>
+                    <div class="stat-label">Projects Completed</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">5+</div>
+                    <div class="stat-label">Years Experience</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">100%</div>
+                    <div class="stat-label">Client Satisfaction</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">24/7</div>
+                    <div class="stat-label">Support</div>
+                </div>
+            </div>
+
+            <div id="portfolioGrid" class="portfolio-grid">
+                <!-- Sample portfolio items with video modal -->
+                <div class="video-card" onclick="openVideoModal('corporate', 'Corporate Promo Video', 'A dynamic promotional video showcasing modern business solutions.')">
+                    <div class="video-placeholder"></div>
+                    <h3 class="video-title">Corporate Promo Video</h3>
+                    <p class="video-description">A dynamic promotional video showcasing modern business solutions with sleek transitions and professional color grading.</p>
+                </div>
+                <div class="video-card" onclick="openVideoModal('wedding', 'Wedding Highlight Reel', 'Emotional storytelling capturing precious moments.')">
+                    <div class="video-placeholder"></div>
+                    <h3 class="video-title">Wedding Highlight Reel</h3>
+                    <p class="video-description">Emotional storytelling capturing the most precious moments with cinematic flair and beautiful music synchronization.</p>
+                </div>
+                <div class="video-card" onclick="openVideoModal('music', 'Music Video', 'Creative visual effects and rhythmic editing.')">
+                    <div class="video-placeholder"></div>
+                    <h3 class="video-title">Music Video</h3>
+                    <p class="video-description">Creative visual effects and rhythmic editing that perfectly complements the artist's vision and musical style.</p>
+                </div>
+                <div class="video-card" onclick="openVideoModal('documentary', 'Documentary Film', 'Compelling narrative with expert storytelling.')">
+                    <div class="video-placeholder"></div>
+                    <h3 class="video-title">Documentary Film</h3>
+                    <p class="video-description">Compelling narrative documentary with expert storytelling, interview editing, and seamless archival footage integration.</p>
+                </div>
+                <div class="video-card" onclick="openVideoModal('commercial', 'TV Commercial', 'High-impact advertising content.')">
+                    <div class="video-placeholder"></div>
+                    <h3 class="video-title">TV Commercial</h3>
+                    <p class="video-description">High-impact 30-second commercial with dynamic pacing, brand integration, and memorable visual storytelling.</p>
+                </div>
+                <div class="video-card" onclick="openVideoModal('social', 'Social Media Campaign', 'Viral-ready content for digital platforms.')">
+                    <div class="video-placeholder"></div>
+                    <h3 class="video-title">Social Media Campaign</h3>
+                    <p class="video-description">Viral-ready content optimized for various social platforms with engaging hooks and platform-specific formatting.</p>
+                </div>
+            </div>
+
+            <!-- Client Reviews -->
+            <div class="reviews-section">
+                <h3 class="section-title" style="font-size: 2rem;">What Clients Say</h3>
+                <div class="testimonials-container">
+                    <div class="testimonial-slide active">
+                        <div class="review-card">
+                            <div class="review-stars">★★★★★</div>
+                            <p class="review-text">"Absolutely phenomenal work! The video editing exceeded all our expectations. Professional, creative, and delivered on time. Will definitely work again!"</p>
+                            <div class="review-author">- Sarah Johnson, Marketing Director</div>
+                        </div>
+                    </div>
+                    <div class="testimonial-slide">
+                        <div class="review-card">
+                            <div class="review-stars">★★★★★</div>
+                            <p class="review-text">"Incredible attention to detail and artistic vision. Transformed our raw footage into a cinematic masterpiece. Highly recommended!"</p>
+                            <div class="review-author">- Michael Chen, Event Planner</div>
+                        </div>
+                    </div>
+                    <div class="testimonial-slide">
+                        <div class="review-card">
+                            <div class="review-stars">★★★★★</div>
+                            <p class="review-text">"Professional service from start to finish. Great communication, creative ideas, and perfect execution. Our brand video looks amazing!"</p>
+                            <div class="review-author">- Emma Davis, CEO</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-nav">
+                    <span class="testimonial-dot active" onclick="showTestimonial(0)"></span>
+                    <span class="testimonial-dot" onclick="showTestimonial(1)"></span>
+                    <span class="testimonial-dot" onclick="showTestimonial(2)"></span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="section">
+        <div class="container">
+            <h2 class="section-title">My Services</h2>
+            <div class="services-grid">
+                <div class="service-card">
+                    <div class="service-icon">🎬</div>
+                    <h3 class="service-title">Video Editing</h3>
+                    <p class="service-description">Professional video editing with color grading, audio mixing, and seamless transitions for any project type.</p>
+                    <div class="service-price">Starting at $50/hour</div>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">🎨</div>
+                    <h3 class="service-title">Motion Graphics</h3>
+                    <p class="service-description">Custom animations, title sequences, and visual effects to make your content stand out from the crowd.</p>
+                    <div class="service-price">Starting at $200/project</div>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">🎵</div>
+                    <h3 class="service-title">Audio Post-Production</h3>
+                    <p class="service-description">Professional audio editing, mixing, and mastering to ensure crystal-clear sound quality.</p>
+                    <div class="service-price">Starting at $30/hour</div>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">🌈</div>
+                    <h3 class="service-title">Color Grading</h3>
+                    <p class="service-description">Professional color correction and grading to achieve the perfect look and mood for your project.</p>
+                    <div class="service-price">Starting at $40/hour</div>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">📱</div>
+                    <h3 class="service-title">Social Media Content</h3>
+                    <p class="service-description">Short-form content optimized for Instagram, TikTok, YouTube Shorts, and other social platforms.</p>
+                    <div class="service-price">Starting at $25/video</div>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">🎯</div>
+                    <h3 class="service-title">Consultation</h3>
+                    <p class="service-description">Strategic consultation on video production workflow, equipment, and creative direction for your projects.</p>
+                    <div class="service-price">$100/session</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="section">
+        <div class="container">
+            <h2 class="section-title">About Me</h2>
+            <div class="about-content">
+                <div class="about-image">🎬</div>
+                <div class="about-text">
+                    <p>I'm a passionate video editor with over 5 years of experience in creating compelling visual stories. My expertise spans across various genres including corporate videos, music videos, documentaries, and social media content.</p>
+                    
+                    <p>I believe that every frame tells a story, and my mission is to help you tell yours in the most impactful way possible. Using industry-standard software and cutting-edge techniques, I transform raw footage into polished, professional content that engages and inspires.</p>
+
+                    <h3 style="color: #4ecdc4; margin: 30px 0 20px 0;">Technical Expertise</h3>
+                    <div class="skills-grid">
+                        <div class="skill-item">
+                            <h4>Adobe Premiere Pro</h4>
+                            <div class="progress-container">
+                                <div class="progress-bar" style="width: 95%;"></div>
+                            </div>
+                        </div>
+                        <div class="skill-item">
+                            <h4>After Effects</h4>
+                            <div class="progress-container">
+                                <div class="progress-bar" style="width: 90%;"></div>
+                            </div>
+                        </div>
+                        <div class="skill-item">
+                            <h4>DaVinci Resolve</h4>
+                            <div class="progress-container">
+                                <div class="progress-bar" style="width: 85%;"></div>
+                            </div>
+                        </div>
+                        <div class="skill-item">
+                            <h4>Final Cut Pro</h4>
+                            <div class="progress-container">
+                                <div class="progress-bar" style="width: 80%;"></div>
+                            </div>
+                        </div>
+                        <div class="skill-item">
+                            <h4>Motion Graphics</h4>
+                            <div class="progress-container">
+                                <div class="progress-bar" style="width: 88%;"></div>
+                            </div>
+                        </div>
+                        <div class="skill-item">
+                            <h4>Color Grading</h4>
+                            <div class="progress-container">
+                                <div class="progress-bar" style="width: 92%;"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Upload Section -->
+    <section id="upload" class="section">
+        <div class="container">
+            <h2 class="section-title">Upload Your Work</h2>
+            
+            <div class="admin-panel">
+                <h3 style="margin-bottom: 20px; color: #4ecdc4;">Add New Video to Portfolio</h3>
+                
+                <div class="upload-area" onclick="document.getElementById('fileInput').click()">
+                    <div class="upload-icon">📹</div>
+                    <div class="upload-text">Click to upload video or drag and drop</div>
+                    <div class="upload-subtext">Supports MP4, MOV, AVI files up to 100MB</div>
+                </div>
+                
+                <input type="file" id="fileInput" accept="video/*" multiple>
+                
+                <div class="form-group">
+                    <label for="videoTitle">Video Title</label>
+                    <input type="text" id="videoTitle" class="form-control" placeholder="Enter video title">
+                </div>
+                
+                <div class="form-group">
+                    <label for="videoDescription">Description</label>
+                    <textarea id="videoDescription" class="form-control" placeholder="Describe your video project"></textarea>
+                </div>
+                
+                <button id="uploadBtn" class="btn btn-primary" onclick="uploadVideo()">
+                    <span id="uploadText">Add to Portfolio</span>
+                    <span id="uploadLoading" class="loading" style="display: none;"></span>
+                </button>
+                
+                <div id="uploadMessage"></div>
+            </div>
+
+            <div class="uploaded-videos" id="uploadedVideos">
+                <!-- Uploaded videos will appear here -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="section">
+        <div class="container">
+            <h2 class="section-title">Get In Touch</h2>
+            <div class="contact-form">
+                <div class="form-group">
+                    <label for="clientName">Your Name</label>
+                    <input type="text" id="clientName" class="form-control" placeholder="Enter your name">
+                </div>
+                
+                <div class="form-group">
+                    <label for="clientEmail">Email Address</label>
+                    <input type="email" id="clientEmail" class="form-control" placeholder="your@email.com">
+                </div>
+                
+                <div class="form-group">
+                    <label for="projectType">Project Type</label>
+                    <select id="projectType" class="form-control">
+                        <option value="">Select project type</option>
+                        <option value="corporate">Corporate Video</option>
+                        <option value="wedding">Wedding/Event</option>
+                        <option value="music">Music Video</option>
+                        <option value="documentary">Documentary</option>
+                        <option value="social">Social Media Content</option>
+                        <option value="other">Other</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label for="projectDetails">Project Details</label>
+                    <textarea id="projectDetails" class="form-control" placeholder="Tell me about your project..."></textarea>
+                </div>
+                
+                <button class="btn btn-primary" onclick="sendMessage()">Send Message</button>
+                
+                <div id="contactMessage"></div>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        // Global variables to store portfolio data
+        let portfolioVideos = [];
+        let contactMessages = [];
+        let currentTestimonial = 0;
+
+        // Video Modal functionality
+        function openVideoModal(videoId, title, description) {
+            document.getElementById('modalTitle').textContent = title;
+            document.getElementById('modalDescription').textContent = description;
+            document.getElementById('videoModal').classList.add('active');
+            document.body.style.overflow = 'hidden'; // Prevent background scrolling
+        }
+
+        function closeVideoModal() {
+            document.getElementById('videoModal').classList.remove('active');
+            document.body.style.overflow = 'auto'; // Restore scrolling
+        }
+
+        // Close modal when clicking outside
+        document.getElementById('videoModal').addEventListener('click', function(e) {
+            if (e.target === this) {
+                closeVideoModal();
+            }
+        });
+
+        // Testimonials functionality
+        function showTestimonial(index) {
+            const slides = document.querySelectorAll('.testimonial-slide');
+            const dots = document.querySelectorAll('.testimonial-dot');
+            
+            // Hide all slides
+            slides.forEach(slide => slide.classList.remove('active'));
+            dots.forEach(dot => dot.classList.remove('active'));
+            
+            // Show selected slide
+            slides[index].classList.add('active');
+            dots[index].classList.add('active');
+            
+            currentTestimonial = index;
+        }
+
+        // Auto-rotate testimonials
+        function rotateTestimonials() {
+            currentTestimonial = (currentTestimonial + 1) % 3;
+            showTestimonial(currentTestimonial);
+        }
+
+        // Start testimonial rotation
+        setInterval(rotateTestimonials, 5000);
+
+        // Update project count dynamically
+        function updateProjectCount() {
+            const baseCount = 50;
+            const additionalProjects = portfolioVideos.length;
+            document.getElementById('projectCount').textContent = `${baseCount + additionalProjects}+`;
+        }
+
+        // Navigation functionality
+        function showSection(sectionName) {
+            // Hide all sections
+            const sections = document.querySelectorAll('.section');
+            sections.forEach(section => section.classList.remove('active'));
+            
+            // Hide hero
+            document.querySelector('.hero').style.display = 'none';
+            
+            if (sectionName === 'home') {
+                document.querySelector('.hero').style.display = 'flex';
+            } else {
+                // Show selected section
+                document.getElementById(sectionName).classList.add('active');
+            }
+
+            // Update portfolio display if viewing portfolio
+            if (sectionName === 'portfolio') {
+                displayPortfolio();
+                updateProjectCount();
+            }
+        }
+
+        // File upload functionality
+        const uploadArea = document.querySelector('.upload-area');
+        const fileInput = document.getElementById('fileInput');
+
+        uploadArea.addEventListener('dragover', (e) => {
+            e.preventDefault();
+            uploadArea.classList.add('dragover');
+        });
+
+        uploadArea.addEventListener('dragleave', () => {
+            uploadArea.classList.remove('dragover');
+        });
+
+        uploadArea.addEventListener('drop', (e) => {
+            e.preventDefault();
+            uploadArea.classList.remove('dragover');
+            const files = e.dataTransfer.files;
+            handleFiles(files);
+        });
+
+        fileInput.addEventListener('change', (e) => {
+            handleFiles(e.target.files);
+        });
+
+        function handleFiles(files) {
+            for (let file of files) {
+                if (file.type.startsWith('video/')) {
+                    displayFilePreview(file);
+                }
+            }
+        }
+
+        function displayFilePreview(file) {
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                // Store file data for upload
+                window.currentFile = {
+                    name: file.name,
+                    size: file.size,
+                    type: file.type,
+                    data: e.target.result
+                };
+                
+                showMessage('uploadMessage', 'File loaded successfully! Add title and description, then click "Add to Portfolio".', 'success');
+            };
+            reader.readAsDataURL(file);
+        }
+
+        function uploadVideo() {
+            const title = document.getElementById('videoTitle').value;
+            const description = document.getElementById('videoDescription').value;
+
+            if (!title.trim()) {
+                showMessage('uploadMessage', 'Please enter a video title.', 'error');
+                return;
+            }
+
+            if (!window.currentFile) {
+                showMessage('uploadMessage', 'Please select a video file first.', 'error');
+                return;
+            }
+
+            // Show loading state
+            document.getElementById('uploadText').style.display = 'none';
+            document.getElementById('uploadLoading').style.display = 'inline-block';
+
+            // Simulate upload process
+            setTimeout(() => {
+                const newVideo = {
+                    id: Date.now(),
+                    title: title,
+                    description: description,
+                    fileName: window.currentFile.name,
+                    uploadDate: new Date().toLocaleDateString()
+                };
+
+                portfolioVideos.push(newVideo);
+                
+                // Reset form
+                document.getElementById('videoTitle').value = '';
+                document.getElementById('videoDescription').value = '';
+                fileInput.value = '';
+                window.currentFile = null;
+
+                // Hide loading state
+                document.getElementById('uploadText').style.display = 'inline-block';
+                document.getElementById('uploadLoading').style.display = 'none';
+
+                showMessage('uploadMessage', 'Video uploaded successfully!', 'success');
+                displayUploadedVideos();
+                updateProjectCount(); // Update the counter
+            }, 2000);
+        }
+
+        function displayUploadedVideos() {
+            const container = document.getElementById('uploadedVideos');
+            container.innerHTML = '<h3 style="margin-bottom: 20px; color: #4ecdc4;">Uploaded Videos</h3>';
+
+            portfolioVideos.forEach(video => {
+                const videoElement = document.createElement('div');
+                videoElement.className = 'uploaded-video-item';
+                videoElement.innerHTML = `
+                    <h4>${video.title}</h4>
+                    <p style="color: rgba(255, 255, 255, 0.7); margin: 10px 0;">${video.description}</p>
+                    <p style="color: rgba(255, 255, 255, 0.5); font-size: 12px;">File: ${video.fileName}</p>
+                    <p style="color: rgba(255, 255, 255, 0.5); font-size: 12px;">Uploaded: ${video.uploadDate}</p>
+                    <button class="delete-btn" onclick="deleteVideo(${video.id})">Delete</button>
+                `;
+                container.appendChild(videoElement);
+            });
+        }
+
+        function deleteVideo(id) {
+            portfolioVideos = portfolioVideos.filter(video => video.id !== id);
+            displayUploadedVideos();
+            updateProjectCount(); // Update the counter
+            showMessage('uploadMessage', 'Video deleted successfully.', 'success');
+        }
+
+        function displayPortfolio() {
+            const grid = document.getElementById('portfolioGrid');
+            
+            // Clear existing content except sample videos
+            const sampleCards = grid.innerHTML;
+            
+            // Add uploaded videos to portfolio
+            portfolioVideos.forEach(video => {
+                const cardElement = document.createElement('div');
+                cardElement.className = 'video-card';
+                cardElement.onclick = () => openVideoModal(video.id, video.title, video.description);
+                cardElement.innerHTML = `
+                    <div class="video-placeholder"></div>
+                    <h3 class="video-title">${video.title}</h3>
+                    <p class="video-description">${video.description}</p>
+                `;
+                grid.appendChild(cardElement);
+            });
+        }
+
+        function sendMessage() {
+            const name = document.getElementById('clientName').value;
+            const email = document.getElementById('clientEmail').value;
+            const projectType = document.getElementById('projectType').value;
+            const details = document.getElementById('projectDetails').value;
+
+            if (!name.trim() || !email.trim() || !details.trim()) {
+                showMessage('contactMessage', 'Please fill in all required fields.', 'error');
+                return;
+            }
+
+            // Store message
+            const message = {
+                id: Date.now(),
+                name: name,
+                email: email,
+                projectType: projectType,
+                details: details,
+                date: new Date().toLocaleDateString()
+            };
+
+            contactMessages.push(message);
+
+            // Reset form
+            document.getElementById('clientName').value = '';
+            document.getElementById('clientEmail').value = '';
+            document.getElementById('projectType').value = '';
+            document.getElementById('projectDetails').value = '';
+
+            showMessage('contactMessage', 'Message sent successfully! I\'ll get back to you soon.', 'success');
+        }
+
+        function showMessage(containerId, message, type) {
+            const container = document.getElementById(containerId);
+            container.innerHTML = `<div class="message ${type}">${message}</div>`;
+            
+            // Auto-hide after 5 seconds
+            setTimeout(() => {
+                container.innerHTML = '';
+            }, 5000);
+        }
+
+        // Initialize the page
+        document.addEventListener('DOMContentLoaded', () => {
+            // Add some animation delays
+            const cards = document.querySelectorAll('.video-card');
+            cards.forEach((card, index) => {
+                card.style.animationDelay = `${index * 0.2}s`;
+            });
+
+            // Initialize uploaded videos display
+            displayUploadedVideos();
+        });
+
+        // Smooth scrolling for navigation
+        document.querySelectorAll('.nav-links a').forEach(link => {
+            link.addEventListener('click', function(e) {
+                e.preventDefault();
+            });
+        });
+
+        // Add some interactive hover effects
+        document.querySelectorAll('.video-card').forEach(card => {
+            card.addEventListener('mouseenter', function() {
+                this.style.transform = 'translateY(-10px) scale(1.02)';
+            });
+            
+            card.addEventListener('mouseleave', function() {
+                this.style.transform = 'translateY(0) scale(1)';
+            });
+        });
+    </script>
+</body>
+</html>
